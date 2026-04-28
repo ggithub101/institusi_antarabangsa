@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;    
+}
+
+.div-slider {
+    width: 100%;
+    height: 350px;
+    position: relative;
+    margin-bottom: 0;
+    z-index: -10;
+}
+
+    .img-slider {
+        width: 100%;
+        height: 110%;
+        object-fit: cover;
+        position: absolute;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    /* Only the active image is visible */
+    .img-slider.active {
+        opacity: 1;
+    }
+
+    .slider-dots {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .dot.active {
+        background-color: #ffffff;
+        transform: scale(1.3);
+    }
+
+.div-container {
+    padding-left: 200px;
+    padding-right: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+    .div-main-tab{
+        display: inline-flex;
+        flex-wrap: wrap;
+        width: 100%;
+        height: auto; 
+        background-color: #001645;
+        color: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease;
+       
+    }
+
+        .box-tab {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex : 1;
+            padding: 40px;
+            padding-bottom: 20px;
+            border-radius: 20px;
+            transition: transform 0.3s ease;  
+            cursor: pointer;
+        }
+
+        .box-tab:hover {
+            transform: scale(1.02);
+            background-color: #ffffff;
+            color: #001645;
+        }
+
+            .box-name {
+                padding-bottom: 10px;
+                font-size: 12px;
+                font-weight: lighter;
+            }
+
+            .box-number {
+                font-weight: bold;
+            }
+
+            .box-arrow {
+                font-size: 16px;
+                opacity: 0.0;
+                transform: rotate(90deg);
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+
+            .box-tab:hover .box-arrow {
+                margin-top: 5px;
+                transform: rotate(90deg) translateX(-4px);
+                opacity: 1;
+            }
+
+                .box-tab.active {
+                    background-color: #ffffff;
+                    color: #001645;
+                    transform: scale(1.02);
+                }
+
+                .box-tab.active .box-arrow {
+                    margin-top: 5px;
+                    opacity: 1;
+                    transform: rotate(90deg) translateX(-4px);
+                }
+
+    .div-section{
+        display: none;
+     }
+
+    .div-section.active {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: left;
+        width: 100%;
+        margin-bottom: 50px;
+        padding: 40px;
+        background-color: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    }
+
+        .sub-header {
+            padding: 20px 0px;
+        }
+
+        .box-continent{
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+            .continent-tab {
+                width: 150px;
+                background-color: #d0d0d0;
+                color: #808080;
+                font-size: 12px;
+                padding: 20px;
+                border-radius: 10px;
+                transition: transform 0.3s ease;
+                cursor: pointer;
+            }
+
+            .continent-tab.active {
+                background-color: #001645;
+                color: #ffffff;
+            }
+
+                .div-data-list {
+                    display: none;
+                }
+                    
+
+                .div-data-list.active {
+                    display: block;
+                    margin:  20px 0px;
+                    width: 100%;
+                }
+
+                    table {
+                        width: inherit;
+                        border-collapse: collapse;
+                        text-align: left;
+                    }
+
+                    th {
+                        padding: 10px;
+                        font-size: 12px;
+                        color: #808080;
+                        border-bottom: solid 1px;
+                    }
+
+                    tr {
+                        border-bottom: solid 1px #d0d0d0;
+                    }
+
+                    .td-no {
+                        width: 10%;
+                        padding: 10px 10px;
+                    }
+
+                    .td-country {
+                        width: 70%;
+                        padding: 10px 10px;
+                    }
+
+                    .td-total {
+                        width: 20%;
+                        padding: 10px 10px;    
+                    }
+
+                        .numbers {
+                            display: inline-block;
+                            padding: 10px 10px;
+                            background-color: #bacffd;
+                            color: #001645;
+                            padding: 5px 20px;
+                            border-radius: 10px;
+                        }
+
+
+    .div-content-1 {
+        margin: 50px 0px;
+    }
+
+ 
+    
+/*____________________________________________________________________________________________________________________________________*/
+
+/* Mobile Styles */
+@media only screen and (max-width: 768px) {
+
+body {
+    font-size: 12px;  
+}
+
+.div-container {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.div-slider {
+    height: 250px;
+}
+
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+
+
+.div-container {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+    .div-main-tab{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;  
+    }
+
+        .box-tab {
+            padding: 20px;
+           
+        }
+
+    .div-section.active {
+        padding: 20px;  
+    }
+
+        .box-continent{
+            justify-content: center;
+            align-items: center;
+        }
+
+            .continent-tab {
+                width: 120px;
+            }
+
+                .div-data-list.active {
+                    margin:  20px 0px;
+                }
+
+                    th {
+                        padding: 10px 5px;
+                        font-size: 10px;
+                    }
+
+                    .td-no {
+                        padding: 10px 5px;
+                    }
+
+                    .td-country {
+                        padding: 10px 5px;
+                    }
+
+                    .td-total {
+                        padding: 10px 5px;    
+                    }
+
+                        .numbers {
+                            padding: 5px 10px;
+                        }
+
+
+    
+}
